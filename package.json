@@ -1,0 +1,26 @@
+{
+  "name": "one-kebda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ONE KEBDA — Arabic RTL restaurant ordering site built with Next.js App Router and TypeScript",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.7.3",
+    "vitest": "2.1.8"
+  }
+}
