@@ -1,0 +1,170 @@
+/* =========================================================================
+   Design tokens and the few truly global rules.
+   Everything else is scoped to a component with CSS Modules.
+   Colours and the checkered borders come from the printed menu.
+   ========================================================================= */
+
+:root {
+  --yellow: #ffdd00;
+  --red: #d70000;
+  --red-dark: #9b0000;
+  --ink: #111111;
+  --paper: #ffffff;
+  --wa-green: #25d366;
+
+  --radius: 18px;
+  --shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+  --page-max: 760px;
+  --page-max-wide: 1000px;
+  --checker: repeating-conic-gradient(var(--red) 0% 25%, #6e0000 0% 50%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-cairo), system-ui, 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+
+body:has([data-sheet-open='true']) {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.checker {
+  height: 15px;
+  background-image: var(--checker);
+  background-size: 22px 22px;
+}
+
+.checkerBottom {
+  margin-top: 22px;
+}
+
+@media (min-width: 980px) {
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    z-index: 20;
+    background-image: var(--checker);
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
+
+  body::before {
+    right: 0;
+  }
+
+  body::after {
+    left: 0;
+  }
+}
+
+/* Shared button styles: used by the header, the sheets and the forms. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 15.5px;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.buttonRed {
+  background: var(--red);
+  color: #fff;
+}
+
+.buttonInk {
+  background: var(--ink);
+  color: #fff;
+}
+
+.buttonYellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.buttonWhatsApp {
+  background: var(--wa-green);
+  color: #0b2e13;
+}
+
+.buttonGhost {
+  background: #fff;
+  color: var(--ink);
+}
+
+.buttonBlock {
+  display: flex;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
