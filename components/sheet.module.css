@@ -1,0 +1,57 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.backdropOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 60;
+  max-height: 92vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border-top: 6px solid var(--red);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
+  transform: translateY(102%);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.3);
+  outline: none;
+}
+
+.sheet.open {
+  transform: none;
+}
+
+.compact {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.handle {
+  width: 52px;
+  height: 5px;
+  border-radius: 99px;
+  background: #d8d8d8;
+  margin: 2px auto 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .backdrop {
+    transition: none;
+  }
+}
