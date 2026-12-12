@@ -1,0 +1,103 @@
+.header {
+  padding: 16px 16px 6px;
+  text-align: center;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.logo {
+  display: block;
+  width: min(230px, 58vw);
+  height: auto;
+  margin: 0 auto 2px;
+}
+
+.address {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #2b2000;
+}
+
+.badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.pillGhost {
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.cta {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 15.5px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.buttonRed {
+  background: var(--red);
+  color: #fff;
+}
+
+.buttonInk {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hint {
+  margin: 12px auto 0;
+  max-width: 460px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #2b2000;
+  background: #fff3b0;
+  border: 2px dashed rgba(17, 17, 17, 0.45);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+
+/* Demo banner: only rendered while DEMO.enabled is true. */
+.demo {
+  margin: 12px auto 0;
+  max-width: 460px;
+  background: var(--ink);
+  color: #ffdd00;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
