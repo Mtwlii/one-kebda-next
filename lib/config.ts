@@ -30,6 +30,20 @@ export const RESTAURANT = {
   currency: 'ج.م',
 } as const;
 
+/**
+ * Demo switch for the portfolio build.
+ *
+ * The real café number stays in RESTAURANT.whatsapp above, in one place, and
+ * `DEMO.enabled` decides whether the app is allowed to use it. While the demo
+ * is on, the order is formatted and shown but never handed to WhatsApp, so a
+ * reviewer can press the final button without messaging the restaurant.
+ */
+export const DEMO = {
+  enabled: true,
+  banner: 'نسخة تجريبية — ده عرض للكود، والطلب مش بيتبعت لأي مكان.',
+  doneNotice: 'نسخة تجريبية: الرسالة دي هي اللي كان المطعم هيستلمها، لكن مش اتبعتت ولا هتتبعت.',
+} as const;
+
 /** localStorage keys. Versioned so a shape change never reads stale data. */
 export const STORAGE_KEYS = {
   cart: 'onekebda.next.cart.v1',
