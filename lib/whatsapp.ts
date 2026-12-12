@@ -1,4 +1,4 @@
-import { RESTAURANT } from './config';
+import { DEMO, RESTAURANT } from './config';
 import { deliveryNote, groupLines, lineLabelForMessage, totals } from './cart';
 import { formatMoney } from './format';
 import type { CartLine, OrderDraft } from './types';
@@ -57,4 +57,14 @@ export function buildOrderMessage(
 export function whatsappUrl(message: string, phone: string = RESTAURANT.whatsapp): string {
   const digits = phone.replace(/[^0-9]/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * The only place the app decides where an order goes.
+ * Returns null in the demo build, which is what keeps the portfolio version
+ * from ever opening a chat with the real restaurant.
+ */
+export function orderDestination(message: string): string | null {
+  if (DEMO.enabled) return null;
+  return whatsappUrl(message);
 }
