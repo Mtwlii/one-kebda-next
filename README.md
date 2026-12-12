@@ -8,6 +8,23 @@ order in WhatsApp — no backend, no database, no payments.
 The production site this was modelled on is a plain static build; this repo is the same
 product written the way I would want to maintain it.
 
+## Demo mode — this build does not place real orders
+
+This is a portfolio build, not the live shop. `DEMO.enabled` in `lib/config.ts` is `true`,
+and while it is on:
+
+- the order is still built, validated and formatted exactly as in production, and the finish
+  screen shows the message the restaurant would receive, with a copy button;
+- the final button does **not** open a WhatsApp chat: `orderDestination()` returns `null`, so
+  nothing is sent anywhere and the café's number is never contacted;
+- a small banner says it is a demo, and the finish screen repeats it.
+
+The real number stays in `RESTAURANT.whatsapp` in `lib/config.ts`, in one place, so it is
+obvious what is switched off. Flipping `DEMO.enabled` to `false` is the only change needed to
+turn this back into a live ordering site.
+
+**Nothing you do in the demo reaches the restaurant.**
+
 ## Stack
 
 | Concern | Choice | Why |
